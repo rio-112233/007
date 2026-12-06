@@ -114,7 +114,8 @@ export function createRenderer(canvas, random) {
     // Objective line.
     const next = state.planets.find((p) => !p.surveyed);
     ctx.fillStyle = PALETTE.panel; ctx.beginPath(); ctx.roundRect(14, VIEW.height - 118, 560, 30, 8); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = PALETTE.text; ctx.font = '600 13px system-ui, sans-serif';
+    ctx.fillStyle = PALETTE.accent; ctx.fillRect(14, VIEW.height - 118, 5, 30); // accent bar: objective pops against the starfield
+    ctx.fillStyle = PALETTE.text; ctx.font = '700 13px system-ui, sans-serif';
     ctx.fillText(next ? '▸ Next: survey ' + next.name + '  (fly close, hold E)' : state.credits >= WIN_CREDITS ? '▸ All surveyed — sell salvage at the Anchorage!' : '▸ All surveyed — dock at the Anchorage (E) to sell', 28, VIEW.height - 98);
 
     // Log panel, bottom-left above the objective.
