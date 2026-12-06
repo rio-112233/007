@@ -22,6 +22,15 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Verify the 3 required screenshots exist before copying anything: a missing
+// screenshot would otherwise only fail later inside buildDossier, after game/ was copied.
+const requiredShots = ['1-start.jpg', '2-play.jpg', '3-end.jpg'];
+const presentShots = existsSync(join(here, 'screenshots')) ? readdirSync(join(here, 'screenshots')) : [];
+const missingShots = requiredShots.filter((name) => !presentShots.includes(name));
+if (missingShots.length > 0) {
+  throw new Error(`screenshots/ is missing required JPEG(s): ${missingShots.join(', ')} (required: ${requiredShots.join(', ')})`);
+}
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
